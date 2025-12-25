@@ -1,1 +1,97 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <title>Portal Kesedaran Medikolegal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background:#0b1220;
+      color:#fff;
+    }
+    header{
+      position:sticky;
+      top:0;
+      background:#0F4C3A;
+      padding:15px 30px;
+      z-index:1000;
+    }
+    section{
+      padding:80px 30px;
+      max-width:900px;
+      margin:auto;
+      opacity:0;
+      transform:translateY(40px);
+      transition:0.6s ease;
+    }
+    section.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+    button{
+      padding:14px 22px;
+      background:#4F8A75;
+      color:#fff;
+      border:none;
+      border-radius:6px;
+      font-size:16px;
+      cursor:pointer;
+    }
+    iframe{
+      width:100%;
+      height:600px;
+      border:none;
+      border-radius:8px;
+      background:#fff;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <b>Portal Kesedaran Medikolegal</b>
+</header>
+
+<section class="animate">
+  <h1>Kesedaran Medikolegal</h1>
+  <p>
+    Portal ini bertujuan meningkatkan kefahaman mengenai hak,
+    tanggungjawab dan etika dalam perkhidmatan kesihatan.
+  </p>
+  <br>
+  <button onclick="document.getElementById('chatbot').scrollIntoView({behavior:'smooth'})">
+    Tanya Chatbot AI
+  </button>
+</section>
+
+<section id="chatbot" class="animate">
+  <h2>Chatbot AI Medikolegal</h2>
+  <p>
+    Chatbot ini menyediakan maklumat umum dan tidak menggantikan
+    nasihat profesional atau rujukan rasmi.
+  </p>
+  <br>
+
+  <!-- PASTE IFRAME CHATBASE DI BAWAH -->
+  <iframe src="PASTE_CHATBASE_IFRAME_URL_HERE"></iframe>
+
+</section>
+
+<script>
+  const sections = document.querySelectorAll(".animate");
+  window.addEventListener("scroll",()=>{
+    sections.forEach(sec=>{
+      if(sec.getBoundingClientRect().top < window.innerHeight - 100){
+        sec.classList.add("show");
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
 
